@@ -326,6 +326,12 @@
       color: var(--brand-dark);
       line-height: 1.1;
     }
+    .price-original {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 2px;
+    }
     .price-wholesale {
       display: inline-block;
       margin-top: 4px;
@@ -820,7 +826,6 @@
     /* ================= CONFIGURACIÓN CENTRAL ================= */
     const CONFIG = {
       
-      PRECIO_UNICO: 490,
       MINIMO_MAYORISTA: 12,
       DESCUENTO_MAYORISTA: 0.20,     // 20%
       DESCUENTO_TRANSFERENCIA: 0.05, // 5% extra acumulable
@@ -902,18 +907,27 @@
 
 
 
-  function calcularPrecioProducto(producto) {
+  
+function calcularPrecioProducto(producto) {
+    // Precio original del producto
+    const precioOriginal = Number(producto.precio) || 0;
 
-      const precioOriginal = Number(producto.precio) || 0;
-      const descuento = Number(producto.descuento) || 0;
+    // Porcentaje de descuento individual
+    const descuento = Number(producto.descuento) || 0;
 
-      const precioOferta = Math.round(precioOriginal * (1 - descuento /100));
-      return {
-          precioOriginal,
-          descuento,
-          precioOferta
-      };
-  }
+    // Evitamos descuentos negativos o superiores al 100%
+    const descuentoValido = Math.min(100, Math.max(0, descuento));
+
+    // Calculamos el precio final con descuento
+    const precioFinal = precioOriginal * (1 - descuentoValido / 100);
+
+    return {
+        precioOriginal,
+        descuento: descuentoValido,
+        precioFinal: Math.round(precioFinal)
+    };
+}
+
 
    // funcion para parsear csv a texto desde una url de google sheet 
   
@@ -1215,10 +1229,9 @@ async function cargarCSV(url) {
 
         const precioOriginal = precios.precioOriginal;
         const descuento = precios.descuento;
-        const precioFinal = precios.precioOferta;
+        const precioFinal = precios.precioFinal;
 
         const wholesaleUnit = precioFinal * (1 - CONFIG.DESCUENTO_MAYORISTA);
-
 
         const activeColor = getActiveColor(p);
         const colorObj = activeColor ? p.colores.find(c => c.nombre === activeColor) : null;
@@ -1271,9 +1284,14 @@ async function cargarCSV(url) {
               <div class="product-cat">${p.cat}</div>
               <h3 class="product-name" data-detail="${p.id}">${p.nombre}</h3>
               <div class="price-box">
-                <div class="price-main">${fmt(CONFIG.PRECIO_UNICO)}</div>
-                <div class="price-wholesale">Mayorista (${CONFIG.MINIMO_MAYORISTA}+): ${fmt(wholesaleUnit)}</div>
-              </div>
+                    ${descuento > 0
+                        ? `<div class="price-original">${fmt(precioOriginal)}</div>`
+                        : ""}
+                    <div class="price-main">${fmt(precioFinal)}</div>
+                    <div class="price-wholesale">
+                        Mayorista (${CONFIG.MINIMO_MAYORISTA}+): ${fmt(wholesaleUnit)}
+                    </div>
+                </div>
               ${colorBlock}
               <div class="qty-row">
                 <button class="btn-detail" data-detail="${p.id}">Ver ficha</button>
