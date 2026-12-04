@@ -829,7 +829,7 @@
       MINIMO_MAYORISTA: 12,
       DESCUENTO_MAYORISTA: 0.20,     // 20%
       DESCUENTO_TRANSFERENCIA: 0.05, // 5% extra acumulable
-      WHATSAPP: "59899000000"        // Cambiar por tu número real con código de país (sin + ni espacios)
+      WHATSAPP: "59899518768"        // Cambiar por tu número real con código de país (sin + ni espacios)
     };
     const URL_CATALOGO="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBtIdnKvnB9563Hyu2bg-VeAdrlIB8gd47yoJRXNLoISEhfzEaCQ_zu9ixfDdOBIZLCtai6oo3dU9g/pub?output=csv"
     const SURTIDO = {
@@ -1537,16 +1537,32 @@ async function cargarCSV(url) {
         efectivo: "¿Me confirmás stock y en qué horario puedo pasar a retirar y abonar en efectivo?"
       };
       const linesText = t.lines
-        .map(l => `• ${l.qty}x ${l.nombre}${l.color ? ` - Color: ${l.color}` : ""} (${l.spec})`)
+        .map(l => {
+          const precios = calcularPrecioProducto(l);
+          const detalleColor = l.color ? ` - Color: ${l.color}` : "";
+
+          return [
+            `• ${l.qty}x ${l.nombre}${detalleColor} (${l.spec})`,
+            `  Precio unitario: ${fmt(precios.precioFinal)}`,
+            `  Subtotal: ${fmt(l.lineTotal)}`
+          ].join("\n");
+        })
         .join("\n");
       return [
         "Hola Un Sapito! Armé este pedido en la web:",
         "",
         linesText,
         "",
-        `Unidades totales: ${t.units}${t.isWholesale ? " (Aplica 20% OFF mayorista)" : ""}`,
-        `Medio de pago elegido: ${payLabels[state.payment]}`,
-        `Total estimado: ${fmt(t.total)}`,
+        `Unidades totales: ${t.units}`,
+          `Subtotal: ${fmt(t.subtotal)}`,
+          ...(t.isWholesale
+              ? [`Descuento mayorista (20%): -${fmt(t.wholesaleDisc)}`]
+              : []),
+          ...(t.transferDisc > 0
+              ? [`Descuento transferencia (5%): -${fmt(t.transferDisc)}`]
+              : []),
+          `Medio de pago elegido: ${payLabels[state.payment]}`,
+          `TOTAL A PAGAR: ${fmt(t.total)}`,
         "",
         closingByPay[state.payment]
       ].join("\n");
