@@ -1278,7 +1278,9 @@ async function cargarCSV(url) {
             <div class="product-media" data-detail="${p.id}">
               ${media}
               <span class="tag-spec">${p.spec}</span>
-              <span class="tag-offer">PRECIO ÚNICO</span>
+              ${descuento > 0 ? 
+              `<span class="tag-offer">OFERTA ${descuento}%</span>` : ""}
+              
             </div>
             <div class="product-body">
               <div class="product-cat">${p.cat}</div>
@@ -1314,11 +1316,8 @@ async function cargarCSV(url) {
       const lines = [];
 
       for (const p of PRODUCTOS) {
-          const precio = Number(p.precio) || 0;
-          const descuento = Number(p.descuento) || 0;
-
-          // Aplicar el descuento individual del producto
-          const precioFinal = precio * (1 - descuento / 100);
+          const precios = calcularPrecioProducto(p);
+          const precioFinal = precios.precioFinal;
 
           if (p.colores && p.colores.length > 0) {
               for (const c of p.colores) {
@@ -1411,7 +1410,12 @@ async function cargarCSV(url) {
     function openProductModal(prodId) {
       const p = PRODUCTOS.find(x => String(x.id) === String(prodId));
       if (!p) return;
-      const wholesaleUnit = CONFIG.PRECIO_UNICO * (1 - CONFIG.DESCUENTO_MAYORISTA);
+    const precios = calcularPrecioProducto(p);
+    const precioOriginal = precios.precioOriginal;
+    const descuento = precios.descuento;
+    const precioFinal = precios.precioFinal;
+    const wholesaleUnit = precioFinal * (1 - CONFIG.DESCUENTO_MAYORISTA);
+          
       const activeColor = getActiveColor(p);
       const modalColorBlock = (p.colores && p.colores.length > 0)
         ? `
@@ -1446,9 +1450,26 @@ async function cargarCSV(url) {
         <p style="margin-bottom:14px; font-size:0.94rem;">${p.desc}</p>
         ${modalColorBlock}
         <div class="totals-box">
-          <div class="totals-row"><span>Precio por unidad:</span><strong>${fmt(CONFIG.PRECIO_UNICO)}</strong></div>
-          <div class="totals-row discount"><span>Precio mayorista (${CONFIG.MINIMO_MAYORISTA}+ surtidos):</span><strong>${fmt(wholesaleUnit)}</strong></div>
-        </div>
+          <div class="totals-row">
+              <span>Precio original:</span>
+              <strong>${fmt(precioOriginal)}</strong>
+          </div>
+          ${descuento > 0
+              ? `<div class="totals-row discount">
+                  <span>Descuento individual (${descuento}%):</span>
+                  <strong>-${fmt(precioOriginal - precioFinal)}</strong>
+              </div>`
+              : ""}
+          <div class="totals-row">
+              <span>Precio por unidad:</span>
+              <strong>${fmt(precioFinal)}</strong>
+          </div>
+          <div class="totals-row discount">
+              <span>Precio mayorista (${CONFIG.MINIMO_MAYORISTA}+ surtidos):</span>
+              <strong>${fmt(wholesaleUnit)}</strong>
+          </div>
+      </div>
+        
         <button class="btn-primary-wa full-width" id="btnAddFromModal">
           ${activeColor ? `Sumar 1 unidad (${activeColor})` : "Sumar 1 unidad al pedido"}
         </button>
