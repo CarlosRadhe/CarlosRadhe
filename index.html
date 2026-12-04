@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Un Sapito | Termos, Mates, Botellas y Calderas a Precio Único</title>
-  <meta name="description" content="Termos, mates, botellas y calderas a precio único. 20% OFF por mayor desde 6 unidades surtidas y 5% OFF extra por transferencia." />
-  <meta property="og:title" content="Un Sapito | Todo a Precio Único + Descuento Mayorista" />
-  <meta property="og:description" content="Armá tu pedido surtido, confirmamos stock por WhatsApp y aprovechá 20% OFF por mayor + 5% OFF extra por transferencia." />
+  
+  <title>Un Sapito | Termos, Mates, Botellas y Accesorios</title>
+
+  <meta name="description" content="Descubrí nuestro catálogo de termos, mates, botellas y accesorios. Precios individuales, 20% de descuento mayorista desde 12 unidades surtidas y 5% adicional por transferencia." />
+
+  <meta property="og:title" content="Un Sapito | Termos, Mates y Accesorios" />
+
+  <meta property="og:description" content="Elegí tus productos, armá tu pedido surtido y aprovechá nuestros descuentos mayoristas. Consultá disponibilidad por WhatsApp." />
+
   <meta property="og:type" content="website" />
+
   <style>
     :root {
       --bg: #FFFFFF;
@@ -62,6 +68,7 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
+
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -71,6 +78,7 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .brand {
       display: flex;
       align-items: center;
@@ -681,47 +689,47 @@
     <span>20% OFF Mayorista + 5% Transferencia</span>
   </div>
   <header>
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <!-- Reemplazá este SVG por tu logo real: <img src="img/logo-sapito.webp" alt="Logo Un Sapito" class="brand-logo"> -->
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="34" r="22" fill="#9ed949" stroke="#305120" stroke-width="4"/>
-            <circle cx="22" cy="18" r="7" fill="#9ed949" stroke="#305120" stroke-width="3.5"/>
-            <circle cx="42" cy="18" r="7" fill="#9ed949" stroke="#305120" stroke-width="3.5"/>
-            <circle cx="22" cy="18" r="3" fill="#FFFFFF"/>
-            <circle cx="42" cy="18" r="3" fill="#FFFFFF"/>
-            <circle cx="22" cy="18" r="1.5" fill="#305120"/>
-            <circle cx="42" cy="18" r="1.5" fill="#305120"/>
-            <path d="M21 36C25 41 39 41 43 36" stroke="#305120" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <img src="img/logo_un_sapito.svg" alt="Logo Un Sapito" class="brand-logo">
+      </div>
+      <div>
+        <div class="brand-title">Un Sapito</div>
+        <div class="brand-sub">Termos, mates, botellas y calderas</div>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <button class="btn-outline" id="btnOpenConditions">
+        Cómo comprar
+      </button>
+
+        <button class="btn-outline" id="btnOpenWithdrawal">
+            Botón de arrepentimiento
+          </button>
         </div>
-        <div>
-          <div class="brand-title">Un Sapito</div>
-          <div class="brand-sub">Termos, mates, botellas y calderas</div>
-        </div>
-      </a>
-      <button class="btn-outline" id="btnOpenConditions">Cómo comprar</button>
     </div>
-  </header>
+  </div>
+</header>
   <main class="container">
     <section class="hero reveal">
       <div class="hero-badge">OFERTA DIRECTA · SIN INTERMEDIARIOS</div>
       <h1>Elegí tus modelos y colores, y confirmamos stock al instante por WhatsApp</h1>
       <p>
-        Todos los artículos del catálogo tienen el mismo precio base. Sumá unidades combinando modelos y colores para activar el descuento mayorista automático y aprovechá un descuento extra pagando por transferencia.
+        Sumá unidades combinando modelos y colores para activar el descuento mayorista automático y aprovechá un descuento extra pagando por transferencia.
       </p>
       <div class="rules-grid">
       
         <div class="rule-card highlight" data-open-conditions>
           <div class="rule-kicker">Descuento por mayor</div>
           <div class="rule-value" id="heroWholesale">20% OFF</div>
-          <div class="rule-desc" id="heroWholesaleDesc">Llevando 6 o más unidades surtidas ($392 c/u).</div>
+          <div class="rule-desc" id="heroWholesaleDesc">Llevando 12 o más unidades surtidas.</div>
         </div>
         <div class="rule-card transfer" data-open-conditions>
           <div class="rule-kicker">Pago por transferencia</div>
           <div class="rule-value" id="heroTransfer">+5% OFF EXTRA</div>
-          <div class="rule-desc">Acumulable con mayorista. Primero confirmamos stock por WhatsApp.</div>
+          <div class="rule-desc">5% adicional sobre el total, acumulable con el descuento mayorista.</div>
         </div>
       </div>
     </section>
@@ -738,15 +746,15 @@
       <div class="faq-grid">
         <div class="faq-item">
           <h3>¿Cómo funciona la compra?</h3>
-          <p>Elegís el color en cada modelo, sumás unidades con el botón + y tocás "Ver pedido y pagar". Se abre WhatsApp con el detalle por color listo para confirmar stock antes de abonar.</p>
+         <p>Elegís el color de cada producto, sumás las unidades con el botón + y tocás "Ver pedido y pagar". Se abre WhatsApp con el detalle de tu pedido para confirmar disponibilidad y coordinar el pago.</p>
         </div>
         <div class="faq-item">
           <h3>¿El pedido mayorista puede ser surtido?</h3>
-          <p>Sí. Podés combinar termos, mates, botellas, calderas y distintos colores como prefieras; al llegar al mínimo se aplica el descuento automáticamente.</p>
+          <p>Sí. Podés combinar distintos productos y colores. Al alcanzar las 12 unidades surtidas se aplica automáticamente el 20% de descuento mayorista.</p>
         </div>
         <div class="faq-item">
           <h3>¿Qué medios de pago aceptan?</h3>
-          <p>Transferencia bancaria (con 5% OFF extra acumulable), link de Mercado Pago / tarjeta y efectivo al retirar.</p>
+          <p>Aceptamos transferencia bancaria (con un 5% de descuento adicional), Mercado Pago / tarjeta y efectivo al retirar. Los descuentos se aplican de forma consecutiva.</p>
         </div>
       </div>
     </section>
@@ -789,6 +797,91 @@
       <button class="btn-primary-wa full-width" data-close>Entendido</button>
     </div>
   </div>
+
+
+
+
+    <div class="modal-backdrop" id="modalWithdrawal" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+         <strong>Derecho de arrepentimiento</strong>
+          <button class="modal-close" data-close>&times;</button>
+        </div>
+
+        <div style="font-size:0.92rem; margin-bottom:16px;">
+          <p style="margin-bottom:12px;">
+            
+          </p>
+
+          <p style="margin-bottom:12px;">
+            En las compras realizadas a distancia, el consumidor podrá
+            dejar sin efecto la compra dentro de los 10 días corridos
+            contados desde la formalización del contrato o desde la
+            entrega del producto, a su elección, sin necesidad de
+            expresar un motivo.
+          </p>
+
+          <p style="margin-bottom:12px;">
+            Para ejercer este derecho deberá comunicar su decisión
+            mediante este formulario. El producto deberá devolverse
+            sin uso y en el mismo estado en que fue recibido, salvo
+            lo necesario para comprobarlo.
+          </p>
+
+          <p style="margin-bottom:12px;">
+            Cada parte deberá hacerse cargo de los costos de
+            restitución que le correspondan. Cuando corresponda,
+            el comercio gestionará la devolución de los importes
+            abonados.
+          </p>
+
+          <p style="margin-bottom:16px;">
+            <strong>Importante:</strong> Este régimen entra en vigor
+            el 1.º de enero de 2027 y se aplica a las contrataciones
+            comprendidas por la normativa.
+          </p>
+        </div>
+
+        <div class="modal-header">
+          <h3>Datos de la solicitud</h3>
+        </div>
+
+        <form id="formWithdrawal">
+          <label for="withdrawalName">Nombre completo</label>
+          <input id="withdrawalName" name="name"
+            type="text" required>
+
+          <label for="withdrawalInvoice">Número de factura o comprobante</label>
+          <input id="withdrawalInvoice" name="invoice"
+            type="text">
+
+          <label for="withdrawalDate">Fecha de compra</label>
+          <input id="withdrawalDate" name="purchaseDate"
+            type="date" required>
+
+          <label for="withdrawalDelivery">Fecha de entrega (si corresponde)</label>
+          <input id="withdrawalDelivery" name="deliveryDate"
+            type="date">
+
+          <label for="withdrawalPhone">Teléfono de contacto</label>
+          <input id="withdrawalPhone" name="phone"
+            type="tel" required>
+
+          <label for="withdrawalProducts">Productos de la compra</label>
+          <textarea id="withdrawalProducts" name="products"
+            rows="3" required></textarea>
+
+          <label for="withdrawalMessage">Comentarios adicionales (opcional)</label>
+          <textarea id="withdrawalMessage" name="message"
+            rows="3"></textarea>
+
+          <button type="submit" class="btn-primary-wa full-width">
+            Enviar solicitud de arrepentimiento
+          </button>
+        </form>
+      </div>
+    </div>
+
   <!-- Modal 3: Resumen de pedido y medio de pago -->
   <div class="modal-backdrop" id="modalSummary" role="dialog" aria-modal="true">
     <div class="modal">
@@ -841,6 +934,13 @@
     "naranja": "#e0660c",
     "azul": "#1D4ED8",
     "blanco": "#F8FAFC",
+    "gris": "#64748B",
+    "rosa": "#F472B6",
+    "morado": "#8B5CF6",
+    "amarillo": "#FBBF24",
+    "rojo": "#EF4444",
+    "decorado": "#F472B6",
+    "acero": "#94A3B8",
     "surtido": SURTIDO.bg
   };
 
@@ -874,32 +974,44 @@
       return norm === "VERDADERO" || norm === "TRUE" || norm === "SI" || norm === "1";
   }
 
+    
     function adaptarProductos(filas) {
 
-      return filas
-          .filter(fila => isActivo(fila.activo))
-          .map(fila => {
+        return filas
+            .filter(fila => fila && isActivo(fila.activo))
+            .map(fila => {
 
-              return {
-                  id: fila.sku.trim(),
-                  sku: fila.sku.trim(),
+                const sku = String(fila.sku || "").trim();
+                const nombre = String(fila.nombre || "").trim();
 
-                  cat: fila.categoria.trim(),
-                  nombre: fila.nombre.trim(),
-                  spec: fila.spec.trim(),
-                  desc: fila.descripcion.trim(),
+                // No cargar productos sin identificador o nombre
+                if (!sku || !nombre) {
+                    console.warn("Producto omitido: falta SKU o nombre.", fila);
+                    return null;
+                }
 
-                  img: fila.foto.trim(),
+                return {
+                    id: sku,
+                    sku: sku,
 
-                  colores: parseColoresCSV(fila.colores),
+                    cat: String(fila.categoria || "").trim(),
+                    nombre: nombre,
+                    spec: String(fila.spec || "").trim(),
+                    desc: String(fila.descripcion || "").trim(),
 
-                  precio: Number(String(fila.precio || "0").replace(",", ".")),
+                    img: String(fila.foto || "").trim(),
 
-                  descuento: Number(String(fila.descuento || "0").replace(",", ".")) || 0
-              };
+                    colores: parseColoresCSV(fila.colores),
 
-          });
-  }
+                    precio: Number(String(fila.precio || "0").replace(",", ".")),
+
+                    descuento: Number(String(fila.descuento || "0").replace(",", ".")) || 0
+                };
+
+            })
+            .filter(producto => producto !== null);
+    }
+
 
 
 
@@ -1248,12 +1360,14 @@ async function cargarCSV(url) {
         const currentQty = state.cart[cartKey(p.id, activeColor)] || 0;
         const variantSummary = getProductVariantSummary(p);
 
-        const media = p.img
-          ? `<img src="${p.img}" alt="${p.nombre}" loading="lazy" />`
-          : `<div class="product-placeholder">
-               ${colorObj ? `<span class="placeholder-dot" style="background:${colorObj.bg};"></span>` : ""}
-               <span>${p.nombre}</span>
-             </div>`;
+        const media = `
+          <img
+              src="${p.img || 'img/logo_un_sapito.svg'}"
+              alt="${p.nombre}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='img/logo_un_sapito.svg'; this.classList.add('logo-fallback');"
+          />
+      `;
 
         const colorBlock = (p.colores && p.colores.length > 0)
           ? `
@@ -1412,6 +1526,9 @@ async function cargarCSV(url) {
     function openModal(id) {
       $(id).classList.add("open");
     }
+      $("#btnOpenWithdrawal").addEventListener("click", () => {
+        openModal("#modalWithdrawal");
+      });
 
     function closeAllModals() {
       document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
@@ -1552,7 +1669,7 @@ async function cargarCSV(url) {
           const detalleColor = l.color ? ` - Color: ${l.color}` : "";
 
           return [
-            `• ${l.qty}x ${l.nombre}${detalleColor} (${l.spec})`,
+            `• ${l.qty}x ${l.nombre}| SKU: ${l.id}${detalleColor} (${l.spec})`,
             `  Precio unitario: ${fmt(precios.precioFinal)}`,
             `  Subtotal: ${fmt(l.lineTotal)}`
           ].join("\n");
@@ -1607,7 +1724,7 @@ async function cargarCSV(url) {
         renderCatalog();
       } else if (e.target.matches("[data-add]")) {
         const id = e.target.dataset.add;
-        const p = PRODUCTOS.find(x => x.id === id);
+        const p = PRODUCTOS.find(x => String(x.id) ===String(id));
         const key = cartKey(id, getActiveColor(p));
         state.cart[key] = (state.cart[key] || 0) + 1;
         renderCatalog();
