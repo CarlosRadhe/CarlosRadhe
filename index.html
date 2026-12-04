@@ -681,6 +681,83 @@
       margin-bottom: 12px;
     }
     .full-width { width: 100%; }
+
+    /* Modal de Derecho de Arrepentimiento */
+    .withdrawal-notice {
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-lime);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .withdrawal-badge {
+      display: inline-block;
+      background: var(--offer);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .withdrawal-notice p {
+      margin-bottom: 10px;
+    }
+    .withdrawal-notice p:last-child {
+      margin-bottom: 0;
+    }
+    .withdrawal-legal-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .withdrawal-legal-box h4 {
+      font-size: 0.96rem;
+      color: var(--brand-dark);
+      margin-bottom: 6px;
+    }
+    .withdrawal-legal-box p {
+      margin-bottom: 10px;
+    }
+    .withdrawal-legal-box p:last-child {
+      margin-bottom: 0;
+    }
+    .withdrawal-form label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .withdrawal-form input,
+    .withdrawal-form textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .withdrawal-form input:focus,
+    .withdrawal-form textarea:focus {
+      outline: none;
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .withdrawal-form textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
   </style>
 </head>
 <body>
@@ -801,86 +878,77 @@
 
 
 
-    <div class="modal-backdrop" id="modalWithdrawal" role="dialog" aria-modal="true">
-      <div class="modal">
-        <div class="modal-header">
-         <strong>Derecho de arrepentimiento</strong>
-          <button class="modal-close" data-close>&times;</button>
-        </div>
-
-        <div style="font-size:0.92rem; margin-bottom:16px;">
-          <p style="margin-bottom:12px;">
-            
-          </p>
-
-          <p style="margin-bottom:12px;">
-            En las compras realizadas a distancia, el consumidor podrá
-            dejar sin efecto la compra dentro de los 10 días corridos
-            contados desde la formalización del contrato o desde la
-            entrega del producto, a su elección, sin necesidad de
-            expresar un motivo.
-          </p>
-
-          <p style="margin-bottom:12px;">
-            Para ejercer este derecho deberá comunicar su decisión
-            mediante este formulario. El producto deberá devolverse
-            sin uso y en el mismo estado en que fue recibido, salvo
-            lo necesario para comprobarlo.
-          </p>
-
-          <p style="margin-bottom:12px;">
-            Cada parte deberá hacerse cargo de los costos de
-            restitución que le correspondan. Cuando corresponda,
-            el comercio gestionará la devolución de los importes
-            abonados.
-          </p>
-
-          <p style="margin-bottom:16px;">
-            <strong>Importante:</strong> Este régimen entra en vigor
-            el 1.º de enero de 2027 y se aplica a las contrataciones
-            comprendidas por la normativa.
-          </p>
-        </div>
-
-        <div class="modal-header">
-          <h3>Datos de la solicitud</h3>
-        </div>
-
-        <form id="formWithdrawal">
-          <label for="withdrawalName">Nombre completo</label>
-          <input id="withdrawalName" name="name"
-            type="text" required>
-
-          <label for="withdrawalInvoice">Número de factura o comprobante</label>
-          <input id="withdrawalInvoice" name="invoice"
-            type="text">
-
-          <label for="withdrawalDate">Fecha de compra</label>
-          <input id="withdrawalDate" name="purchaseDate"
-            type="date" required>
-
-          <label for="withdrawalDelivery">Fecha de entrega (si corresponde)</label>
-          <input id="withdrawalDelivery" name="deliveryDate"
-            type="date">
-
-          <label for="withdrawalPhone">Teléfono de contacto</label>
-          <input id="withdrawalPhone" name="phone"
-            type="tel" required>
-
-          <label for="withdrawalProducts">Productos de la compra</label>
-          <textarea id="withdrawalProducts" name="products"
-            rows="3" required></textarea>
-
-          <label for="withdrawalMessage">Comentarios adicionales (opcional)</label>
-          <textarea id="withdrawalMessage" name="message"
-            rows="3"></textarea>
-
-          <button type="submit" class="btn-primary-wa full-width">
-            Enviar solicitud de arrepentimiento
-          </button>
-        </form>
+    <div class="modal-backdrop" id="modalWithdrawal" role="dialog" aria-modal="true" aria-labelledby="withdrawalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="withdrawalTitle">Derecho de arrepentimiento</h3>
+        <button class="modal-close" data-close aria-label="Cerrar">&times;</button>
       </div>
+
+      <div class="withdrawal-notice">
+        <span class="withdrawal-badge">PLAZO LEGAL: 10 DÍAS CORRIDOS</span>
+        <p>
+          En las compras realizadas a distancia, el consumidor podrá dejar sin efecto la compra dentro de los 10 días corridos contados desde la formalización del contrato o desde la entrega del producto, a su elección, sin necesidad de expresar un motivo.
+        </p>
+        <p>
+          Para ejercer este derecho deberá comunicar su decisión mediante este formulario. El producto deberá devolverse sin uso y en el mismo estado en que fue recibido, salvo lo necesario para comprobarlo.
+        </p>
+        <p>
+          Cada parte deberá hacerse cargo de los costos de restitución que le correspondan. Cuando corresponda, el comercio gestionará la devolución de los importes abonados.
+        </p>
+        <p>
+          <strong>Importante:</strong> Este régimen entra en vigor el 1.º de enero de 2027 y se aplica a las contrataciones comprendidas por la normativa.
+        </p>
+      </div>
+
+      <div class="withdrawal-legal-box">
+        <h4>Derecho legal de arrepentimiento</h4>
+        <p>
+          <strong>Plazo legal de arrepentimiento: 10 días corridos.</strong> Régimen aplicable desde el 1.º de enero de 2027. De acuerdo con el artículo 16 de la Ley N.º 17.250, en la redacción del artículo 108 de la Ley N.º 20.531, el consumidor dispone de 10 días corridos para ejercer su derecho de arrepentimiento en las contrataciones comprendidas realizadas fuera del local empresarial o por medios a distancia, sin necesidad de justificar su decisión.
+        </p>
+        <p>
+          El plazo se cuenta desde la formalización del contrato, la entrega del producto o el inicio de la prestación del servicio, a elección del consumidor.
+        </p>
+        <p>
+          La voluntad de arrepentirse debe comunicarse por un medio que permita dejar constancia. Puede utilizar el enlace «Botón de arrepentimiento» disponible en este sitio o contactar al comercio. La comunicación puede realizarse aun cuando exista una controversia sobre la procedencia, que será evaluada por el proveedor.
+        </p>
+        <p>
+          El comercio debe informar este derecho por escrito en forma clara, comprensible y precisa. Si omite informar y documentar el derecho, el plazo legal no limita su ejercicio en los términos previstos por la ley.
+        </p>
+      </div>
+
+      <div class="modal-header" style="margin-top: 4px;">
+        <h3>Datos de la solicitud</h3>
+      </div>
+
+      <form id="formWithdrawal" class="withdrawal-form">
+        <label for="withdrawalName">Nombre completo</label>
+        <input id="withdrawalName" name="name" type="text" required />
+
+        <label for="withdrawalInvoice">Número de factura o comprobante</label>
+        <input id="withdrawalInvoice" name="invoice" type="text" />
+
+        <label for="withdrawalDate">Fecha de compra</label>
+        <input id="withdrawalDate" name="purchaseDate" type="date" required />
+
+        <label for="withdrawalDelivery">Fecha de entrega (si corresponde)</label>
+        <input id="withdrawalDelivery" name="deliveryDate" type="date" />
+
+        <label for="withdrawalPhone">Teléfono de contacto</label>
+        <input id="withdrawalPhone" name="phone" type="tel" required />
+
+        <label for="withdrawalProducts">Productos de la compra</label>
+        <textarea id="withdrawalProducts" name="products" rows="3" required></textarea>
+
+        <label for="withdrawalMessage">Comentarios adicionales (opcional)</label>
+        <textarea id="withdrawalMessage" name="message" rows="3"></textarea>
+
+        <button type="submit" class="btn-primary-wa full-width">
+          Enviar solicitud de arrepentimiento
+        </button>
+      </form>
     </div>
+  </div>
 
   <!-- Modal 3: Resumen de pedido y medio de pago -->
   <div class="modal-backdrop" id="modalSummary" role="dialog" aria-modal="true">
@@ -1813,6 +1881,35 @@ async function cargarCSV(url) {
       }
 
       iniciarCatalogo();
+
+      const formWithdrawal = $("#formWithdrawal");
+    if (formWithdrawal) {
+      formWithdrawal.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(formWithdrawal);
+        const nombre = (data.get("name") || "").trim();
+        const factura = (data.get("invoice") || "").trim() || "No especificado";
+        const fechaCompra = (data.get("purchaseDate") || "").trim();
+        const fechaEntrega = (data.get("deliveryDate") || "").trim() || "No especificada";
+        const telefono = (data.get("phone") || "").trim();
+        const productos = (data.get("products") || "").trim();
+        const comentarios = (data.get("message") || "").trim() || "Sin comentarios adicionales";
+
+        const texto = [
+          "Solicitud de Derecho de Arrepentimiento (Ley N.º 17.250 / Ley N.º 20.531):",
+          "",
+          `• Nombre completo: ${nombre}`,
+          `• Factura / comprobante: ${factura}`,
+          `• Fecha de compra: ${fechaCompra}`,
+          `• Fecha de entrega: ${fechaEntrega}`,
+          `• Teléfono de contacto: ${telefono}`,
+          `• Productos: ${productos}`,
+          `• Comentarios: ${comentarios}`
+        ].join("\n");
+
+        window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
+      });
+    }
   </script>
 </body>
 </html>
