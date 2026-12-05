@@ -7,12 +7,14 @@
   <title>Un Sapito | Termos, Mates, Botellas y Accesorios</title>
 
   <meta name="description" content="Descubrí nuestro catálogo de termos, mates, botellas y accesorios. Precios individuales, 20% de descuento mayorista desde 12 unidades surtidas y 5% adicional por transferencia." />
-
+  <meta property="og:image" content="img/logo_un_sapito.svg" />
   <meta property="og:title" content="Un Sapito | Termos, Mates y Accesorios" />
-
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://www.unsapito.uy/" />
   <meta property="og:description" content="Elegí tus productos, armá tu pedido surtido y aprovechá nuestros descuentos mayoristas. Consultá disponibilidad por WhatsApp." />
 
   <meta property="og:type" content="website" />
+
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -43,7 +45,7 @@
           </button>
         </div>
     </div>
-  </div>
+ 
 </header>
   <main class="container">
     <section class="hero reveal">
@@ -243,7 +245,7 @@
       <h2>Información del comercio</h2>
       <p><strong>Razón social:</strong> <span class="demo-value">Un sapito </span></p>
       <p><strong>RUT:</strong> <span class="demo-value">[123445666]</span></p>
-      <p><strong>Dirección:</strong> Juan José de Amézaga 1788, entre Justicia y Arenal Grande, Montevideo, Uruguay.</p>
+      <p><strong>Dirección:</strong> Juan José de Amézaga 1787, entre Justicia y Arenal Grande, Montevideo, Uruguay.</p>
       <p><strong>Horario:</strong> <span class="demo-value"> <br> Lunes a viernes de 08:30 a 17:30 <br> sábados de 08:30 a 12:30</span></p>
     </section>
 
@@ -261,15 +263,15 @@
       <button type="button" data-footer-open="about">Sobre nosotros</button>
       <button type="button" data-footer-open="terms">Términos y condiciones</button>
       <button type="button" data-footer-open="privacy">Política de privacidad</button>
-      <button type="button" data-footer-open="cookies">Política de cookies</button>
-      <button type="button" data-footer-open="contact">Contacto</button>
+      <button type="button" data-cookie-settings>
+      Configurar cookies
+    </button>
     </nav>
 
   </div>
 
   <div class="footer-bottom">
     <p>© <span id="footerYear"></span> Un Sapito. Todos los derechos reservados.</p>
-    <p class="footer-test-label">VERSIÓN DE PRUEBA · No publicar sin completar y verificar los datos</p>
   </div>
 </footer>
 
@@ -295,21 +297,19 @@
 
     <div class="footer-modal__content">
       <p><strong>1. Precios y moneda</strong></p>
-      <p>Los precios publicados se expresan en pesos uruguayos (UYU) e incluyen los impuestos correspondientes. Los precios y promociones aplicables serán los informados al momento de confirmar el pedido.</p>
+      <p>Los precios publicados se expresan en pesos uruguayos (UYU) e incluyen el IVA. Los precios y promociones aplicables serán los informados al momento de confirmar el pedido.</p>
 
       <p><strong>2. Disponibilidad y confirmación</strong></p>
       <p>La disponibilidad de modelos, colores y cantidades debe confirmarse con Un Sapito por WhatsApp antes de realizar el pago. El envío del pedido desde esta página no implica por sí solo la confirmación de stock.</p>
 
       <p><strong>3. Envíos y retiros</strong></p>
-      <p>Se coordinan envíos a través de agencias de transporte y retiros en el punto de entrega indicado por el comercio. El costo del envío corre por cuenta del comprador y se abona según las condiciones de la agencia. El costo y plazo estimado se informarán antes de confirmar el despacho.</p>
+      <p>Se coordinan envíos a través de agencias de transporte al interior del país.Tambien tenemos envios por cadeteria dentro de Montevideo. Retiros en el local en los horarios de atención. El costo del envío corre por cuenta del comprador y se abona según las condiciones de la agencia. El costo y plazo estimado se informarán antes de confirmar el despacho.</p>
 
       <p><strong>4. Pagos y promociones</strong></p>
       <p>Los medios de pago, descuentos mayoristas y beneficios por transferencia serán los que estén informados y vigentes al momento de confirmar la compra.</p>
 
       <p><strong>5. Garantía y reclamos</strong></p>
       <p>Los productos cuentan con los derechos y garantías que correspondan conforme a la normativa vigente. Para bienes duraderos, la Ley N.º 17.250 establece un plazo de 90 días para reclamar por vicios aparentes o de fácil constatación, contado desde la entrega. Este plazo no debe interpretarse como una garantía universal de 90 días para cualquier falla o daño. Los defectos ocultos y las garantías específicas se rigen por sus condiciones legales aplicables.</p>
-
-      <p class="footer-demo-note">Texto legal preliminar de prueba. Revisar antes de publicar.</p>
     </div>
   </div>
 </div>
@@ -322,59 +322,295 @@
       <button type="button" class="footer-modal__close" data-footer-close aria-label="Cerrar">×</button>
     </div>
 
-    <div class="footer-modal__content">
-      <p><strong>Responsable de los datos</strong></p>
-      <p><span class="demo-value">[RAZÓN SOCIAL / TITULAR RESPONSABLE]</span>, nombre comercial Un Sapito, con domicilio en Juan José de Amézaga 1788, Montevideo, Uruguay. La identidad y los datos de contacto del responsable deben completarse y verificarse antes de publicar.</p>
+    
+<div class="footer-modal__content">
 
-      <p><strong>Finalidad</strong></p>
-      <p>Los datos que proporciones podrán utilizarse para responder consultas, gestionar pedidos, coordinar pagos, entregas o retiros y atender solicitudes relacionadas con la compra.</p>
+  <p><strong>Última actualización:</strong> diciembre de 2026.</p>
 
-      <p><strong>Derechos sobre tus datos</strong></p>
-      <p>Podés solicitar acceso, rectificación, actualización, inclusión o supresión de tus datos personales mediante <a href="mailto:info@unsapito.com">info@unsapito.com</a>, indicando tu solicitud y un medio de contacto. Conforme a la Ley N.º 18.331, las solicitudes de acceso deben responderse dentro de cinco días hábiles; para rectificación, actualización, inclusión o supresión rige el plazo legal de cinco días hábiles, salvo las excepciones previstas.</p>
+  <h3>1. Responsable del tratamiento</h3>
 
-      <p><strong>Protección de datos</strong></p>
-      <p>El comercio deberá aplicar medidas razonables para proteger los datos y no utilizarlos para finalidades incompatibles con las informadas.</p>
+  <p>
+    El responsable del tratamiento de los datos personales recogidos
+    a través del sitio web de Un Sapito es:
+  </p>
 
-      <p class="footer-demo-note">Política de prueba: confirmar responsable, correo, proveedores y plazos de conservación antes de publicar.</p>
-    </div>
-  </div>
+  <ul>
+    <li><strong>Nombre comercial:</strong> Un Sapito.</li>
+    <li><strong>Razón social:</strong> Un sapito SRL.</li>
+    <li><strong>RUT:</strong>12343234.</li>
+    <li><strong>Domicilio:</strong> Juan José de Amézaga 1787, entre Justicia y Arenal Grande, Montevideo, Uruguay.</li>
+    <li><strong>Correo de privacidad:</strong> info@unsapito.com.</li>
+    <li><strong>Teléfono:</strong> 22095410.</li>
+  </ul>
+
+  <h3>2. Datos que podemos tratar</h3>
+
+  <p>
+    Según la interacción con el sitio, pueden tratarse datos de
+    identificación y contacto, como nombre, teléfono, correo electrónico
+    y dirección; información facilitada en consultas y formularios;
+    datos necesarios para gestionar compras, pagos, envíos y entregas;
+    información de facturación y datos técnicos de navegación.
+  </p>
+
+  <h3>3. Finalidades y legitimación</h3>
+
+  <p>
+    Los datos se tratarán para responder consultas, elaborar presupuestos,
+    gestionar pedidos y compras, coordinar pagos, envíos y retiros,
+    prestar atención posventa y cumplir las obligaciones legales
+    aplicables.
+  </p>
+
+  <p>
+    Las comunicaciones comerciales se enviarán únicamente cuando exista
+    una base de legitimación válida y se respeten las preferencias de
+    la persona titular de los datos.
+  </p>
+
+  <h3>4. Carácter de los datos solicitados</h3>
+
+  <p>
+    Los campos identificados como obligatorios son necesarios para
+    responder una consulta, tramitar un pedido o completar la operación
+    correspondiente. Si no se facilitan, puede no ser posible gestionar
+    la solicitud o prestar el servicio.
+  </p>
+
+  <p>
+    Los demás campos serán opcionales.
+  </p>
+
+  <h3>5. Bases de datos y destinatarios</h3>
+
+  <p>
+    Los datos personales podrán incorporarse a bases de datos de clientes
+    y consultas de Un Sapito, según corresponda.
+  </p>
+
+  <p>
+    Podrán acceder a la información, en la medida necesaria para las
+    finalidades indicadas, el personal autorizado del comercio y los
+    proveedores que intervengan en la gestión de pedidos, pagos,
+    comunicaciones y entregas.
+  </p>
+
+  <h3>6. Transferencias internacionales</h3>
+
+  <p>
+    Los datos personales podrán ser almacenados o tratados en servidores
+    ubicados fuera de Uruguay cuando los proveedores tecnológicos
+    utilizados para alojar el sitio web, gestionar comunicaciones,
+    procesar pedidos u ofrecer otros servicios operen desde el exterior.
+  </p>
+
+  <p>
+    En esos casos, se procurará que el tratamiento se realice conforme
+    a las garantías y requisitos establecidos por la normativa uruguaya
+    de protección de datos personales.
+  </p>
+
+  <p>
+    Los proveedores y países involucrados deberán identificarse y
+    verificarse antes de publicar esta política.
+  </p>
+
+  <h3>7. Cookies y tecnologías similares</h3>
+
+  <p>
+    Este sitio puede utilizar cookies y tecnologías similares necesarias
+    para su funcionamiento, recordar preferencias y obtener información
+    sobre la navegación.
+  </p>
+
+  <p>
+    Si se habilitan herramientas analíticas o publicitarias, como Meta
+    Pixel, estas podrán recopilar información técnica y de navegación
+    conforme a su configuración y a las preferencias de la persona
+    visitante.
+  </p>
+
+  <h3>8. Derechos de las personas titulares</h3>
+
+  <p>
+    Podés solicitar el acceso, la rectificación, actualización, inclusión
+    o supresión de tus datos personales y ejercer los demás derechos que
+    correspondan conforme a la Ley N.º 18.331.
+  </p>
+
+  <p>
+    Para hacerlo, podés escribir a
+    <a href="mailto:info@unsapito.com">info@unsapito.com</a>,
+    indicando tu solicitud y los datos necesarios para identificarla.
+  </p>
+
+  <p>
+    Para proteger tu información, podremos solicitar una verificación
+    razonable de identidad por un canal seguro.
+  </p>
+
+  <p>
+    Las solicitudes de acceso deben responderse dentro de cinco días
+    hábiles. Para las solicitudes de rectificación, actualización,
+    inclusión o supresión rigen los plazos establecidos por la normativa
+    vigente.
+  </p>
+
+  <p>
+    También podés acudir a la Unidad Reguladora y de Control de Datos
+    Personales (URCDP).
+  </p>
+
+  <h3>9. Seguridad y terceros</h3>
+
+  <p>
+    Se aplicarán medidas técnicas y organizativas razonables para
+    proteger los datos personales y evitar su pérdida, alteración,
+    acceso no autorizado o uso indebido.
+  </p>
+
+  <p>
+    Los sitios web y servicios de terceros enlazados desde Un Sapito
+    pueden tener sus propias políticas de privacidad, sobre las cuales
+    el comercio no tiene control.
+  </p>
+
+  <h3>10. Cambios en esta política</h3>
+
+  <p>
+    Esta política puede actualizarse cuando cambien los tratamientos
+    de datos, los proveedores tecnológicos o los requisitos legales.
+    La versión vigente estará disponible en este sitio, indicando su
+    fecha de actualización.
+  </p>
+
+</div>
+</div>
 </div>
 
-<!-- POLÍTICA DE COOKIES -->
-<div class="footer-modal" id="footerModalCookies" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="footer-modal__panel" tabindex="-1">
-    <div class="footer-modal__header">
-      <h2>Política de cookies</h2>
-      <button type="button" class="footer-modal__close" data-footer-close aria-label="Cerrar">×</button>
+<!-- GESTOR DE CONSENTIMIENTO DE COOKIES -->
+<div id="cookieConsent" class="cookie-consent" aria-hidden="true">
+
+  <div class="cookie-consent__overlay"></div>
+
+  <section
+    class="cookie-consent__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cookieTitle"
+    aria-describedby="cookieDescription"
+    tabindex="-1"
+  >
+
+    <!-- VISTA INICIAL -->
+    <div id="cookieMainView">
+
+      <div class="cookie-consent__brand">
+        <img src="img/logo_un_sapito.svg" alt="Un Sapito" class="cookie-consent__logo">
+        <span>UN SAPITO</span>
+      </div>
+
+      <h2 id="cookieTitle">Tu privacidad importa</h2>
+
+      <p id="cookieDescription">
+        Utilizamos cookies necesarias para que nuestra tienda funcione
+        correctamente. Si nos das tu permiso, también podremos utilizar
+        cookies publicitarias para medir nuestras campañas y mejorar
+        tu experiencia.
+      </p>
+
+      <a href="#" data-cookie-policy>
+        Conocé nuestra política de privacidad y cookies
+      </a>
+
+      <div class="cookie-consent__actions">
+        <button type="button" id="cookieAcceptAll" class="cookie-btn cookie-btn--primary">
+          Aceptar todas
+        </button>
+
+        <button type="button" id="cookieReject" class="cookie-btn cookie-btn--secondary">
+          Rechazar no necesarias
+        </button>
+
+        <button type="button" id="cookieConfigure" class="cookie-btn cookie-btn--text">
+          Configurar preferencias
+        </button>
+      </div>
+
     </div>
 
-    <div class="footer-modal__content">
-      <p>Este sitio puede utilizar cookies o tecnologías similares para permitir su funcionamiento, recordar preferencias y obtener estadísticas de uso.</p>
+    <!-- VISTA DE PREFERENCIAS -->
+    <div id="cookiePreferencesView" hidden>
 
-      <p><strong>Meta Pixel:</strong> la posible integración de Meta Pixel se encuentra pendiente de verificar en esta versión de prueba. Si se activa, deberá informarse qué datos recopila, con qué finalidad y cómo gestionar las preferencias correspondientes.</p>
+      <div class="cookie-consent__heading">
+        <button type="button" id="cookieBack" aria-label="Volver">←</button>
+        <h2>Preferencias de cookies</h2>
+      </div>
 
-      <p>Podés configurar el uso de cookies desde las opciones de tu navegador. Las cookies estrictamente necesarias pueden ser indispensables para el funcionamiento del sitio.</p>
+      <p>
+        Elegí qué tipos de cookies permitís utilizar en este sitio.
+        Podés cambiar tu decisión cuando quieras.
+      </p>
 
-      <p class="footer-demo-note">No afirmar que Meta Pixel está instalado o activo hasta comprobarlo.</p>
+      <div class="cookie-category">
+
+        <div class="cookie-category__header">
+          <strong>Cookies necesarias</strong>
+          <span class="cookie-always">Siempre activas</span>
+        </div>
+
+        <p>
+          Permiten el funcionamiento básico de la tienda y sus
+          funcionalidades esenciales.
+        </p>
+
+      </div>
+
+      <div class="cookie-category">
+
+        <div class="cookie-category__header">
+          <strong>Cookies de análisis</strong>
+          <label class="cookie-switch">
+            <input type="checkbox" id="cookieAnalytics">
+            <span></span>
+          </label>
+        </div>
+
+        <p>
+          Ayudan a conocer cómo se utiliza el sitio y detectar
+          oportunidades de mejora.
+        </p>
+
+      </div>
+
+      <div class="cookie-category">
+
+        <div class="cookie-category__header">
+          <strong>Cookies publicitarias</strong>
+          <label class="cookie-switch">
+            <input type="checkbox" id="cookieMarketing">
+            <span></span>
+          </label>
+        </div>
+
+        <p>
+          Permiten medir campañas publicitarias mediante herramientas
+          como Meta Pixel.
+        </p>
+
+      </div>
+
+      <button type="button" id="cookieSavePreferences"
+        class="cookie-btn cookie-btn--primary">
+        Guardar mis preferencias
+      </button>
+
     </div>
-  </div>
+
+  </section>
 </div>
 
-<!-- CONTACTO -->
-<div class="footer-modal" id="footerModalContact" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="footer-modal__panel" tabindex="-1">
-    <div class="footer-modal__header">
-      <h2>Contacto</h2>
-      <button type="button" class="footer-modal__close" data-footer-close aria-label="Cerrar">×</button>
-    </div>
 
-    <p><strong>Teléfono:</strong> <a href="tel:+59822095410">22095410</a></p>
-    <p><strong>WhatsApp:</strong> <a href="https://wa.me/59899518768" target="_blank" rel="noopener noreferrer">099518768</a></p>
-    <p><strong>Correo:</strong> <a href="mailto:info@unsapito.com">info@unsapito.com</a></p>
-    <p><strong>Horario:</strong> <span class="demo-value">[HORARIO DE PRUEBA]</span></p>
-    <p><strong>Dirección:</strong> Juan José de Amézaga 1788, entre Justicia y Arenal Grande, Montevideo, Uruguay.</p>
-  </div>
-</div>
 
   
 </body>

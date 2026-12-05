@@ -1101,3 +1101,451 @@ async function cargarCSV(url) {
   });
 
 })();
+
+/* =========================================
+   GESTOR DE COOKIES - UN SAPITO
+========================================= */
+
+(() => {
+  "use strict";
+
+  // =====================================
+  // CONFIGURACIÓN  (completar con tus IDs)
+  // =====================================
+
+  const META_PIXEL_ID = "";   // Ej: "123456789012345"  (vacío = no se carga)
+  const GA4_ID = "";          // Ej: "G-XXXXXXXXXX"      (vacío = no se carga)
+
+  const STORAGE_KEY = "unsapito_cookie_consent";
+  const CONSENT_VERSION = 1;
+  const CONSENT_MAX_AGE_DAYS = 365; // pasado este tiempo se vuelve a preguntar
+
+  const modal = document.getElementById("cookieConsent");
+
+  if (!modal) return;
+
+  const dialog = modal.querySelector(".cookie-consent__dialog");
+
+  const mainView = document.getElementById("cookieMainView");
+  const preferencesView = document.getElementById("cookiePreferencesView");
+
+  const analyticsInput = document.getElementById("cookieAnalytics");
+  const marketingInput = document.getElementById("cookieMarketing");
+
+  const acceptButton = document.getElementById("cookieAcceptAll");
+  const rejectButton = document.getElementById("cookieReject");
+  const configureButton = document.getElementById("cookieConfigure");
+  const backButton = document.getElementById("cookieBack");
+  const saveButton = document.getElementById("cookieSavePreferences");
+
+  const policyLink = modal.querySelector("[data-cookie-policy]");
+  const policyModal = document.getElementById("footerModalPrivacy");
+
+  let previousFocus = null;
+  let reopenAfterPolicy = false;
+
+  // =====================================
+  // UTILIDADES DE COOKIES
+  // =====================================
+
+  function setCookie(name, value, days) {
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+
+    document.cookie =
+      name + "=" + encodeURIComponent(value) +
+      "; max-age=" + (days * 24 * 60 * 60) +
+      "; path=/; SameSite=Lax" + secure;
+  }
+
+  function readCookie(name) {
+    const match = document.cookie
+      .split("; ")
+      .find(row => row.startsWith(name + "="));
+
+    return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+  }
+
+  function deleteCookie(name) {
+    const host = location.hostname;
+    const parts = host.split(".");
+    const domains = [undefined, host, "." + host];
+
+    // También intenta con el dominio padre (ej: .unsapito.com)
+    if (parts.length > 2) {
+      domains.push("." + parts.slice(-2).join("."));
+    }
+
+    domains.forEach(domain => {
+      document.cookie =
+        name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" +
+        (domain ? "; domain=" + domain : "");
+    });
+  }
+
+  function deleteCookiesWhere(testFn) {
+    document.cookie
+      .split("; ")
+      .map(row => row.split("=")[0])
+      .filter(testFn)
+      .forEach(deleteCookie);
+  }
+
+  // =====================================
+  // LEER CONSENTIMIENTO GUARDADO
+  // =====================================
+
+  function getConsent() {
+    let raw = readCookie(STORAGE_KEY);
+
+    if (!raw) {
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        raw = null;
+      }
+    }
+
+    if (!raw) return null;
+
+    try {
+      const consent = JSON.parse(raw);
+
+      if (
+        consent.version !== CONSENT_VERSION ||
+        typeof consent.analytics !== "boolean" ||
+        typeof consent.marketing !== "boolean"
+      ) {
+        return null;
+      }
+
+      const ageMs = Date.now() - new Date(consent.updatedAt).getTime();
+
+      if (!(ageMs >= 0) || ageMs > CONSENT_MAX_AGE_DAYS * 24 * 60 * 60 * 1000) {
+        return null;
+      }
+
+      return consent;
+
+    } catch (error) {
+      console.warn("No se pudo leer el consentimiento:", error);
+      return null;
+    }
+  }
+
+  // =====================================
+  // GUARDAR CONSENTIMIENTO
+  // =====================================
+
+  function saveConsent(analytics, marketing) {
+    const previous = getConsent();
+
+    const consent = {
+      version: CONSENT_VERSION,
+      necessary: true,
+      analytics: Boolean(analytics),
+      marketing: Boolean(marketing),
+      updatedAt: new Date().toISOString()
+    };
+
+    const serialized = JSON.stringify(consent);
+    let stored = false;
+
+    try {
+      setCookie(STORAGE_KEY, serialized, CONSENT_MAX_AGE_DAYS);
+      stored = readCookie(STORAGE_KEY) !== null;
+    } catch (error) {
+      console.warn("No se pudo guardar la cookie de consentimiento:", error);
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, serialized);
+      stored = true;
+    } catch (error) {
+      console.warn("No se pudo guardar en localStorage:", error);
+    }
+
+    if (!stored) {
+      console.error("No se pudo persistir el consentimiento; se aplica solo en esta visita.");
+    }
+
+    // Siempre se aplica y se cierra: el visitante nunca queda atrapado.
+    applyConsent(consent, previous);
+    closeModal();
+
+    return stored;
+  }
+
+  // =====================================
+  // CARGA / BLOQUEO DE SCRIPTS
+  // =====================================
+
+  let metaPixelLoaded = false;
+  let ga4Loaded = false;
+
+  function loadMetaPixel() {
+    if (!META_PIXEL_ID || metaPixelLoaded) return;
+
+    metaPixelLoaded = true;
+
+    if (!window.fbq) {
+      const fbq = function () {
+        fbq.callMethod
+          ? fbq.callMethod.apply(fbq, arguments)
+          : fbq.queue.push(arguments);
+      };
+
+      window.fbq = fbq;
+      window._fbq = fbq;
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      fbq.queue = [];
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(script);
+    }
+
+    window.fbq("consent", "grant");
+    window.fbq("init", META_PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+
+  function unloadMetaPixel() {
+    if (typeof window.fbq === "function") {
+      window.fbq("consent", "revoke");
+    }
+
+    deleteCookiesWhere(name => name === "_fbp" || name === "_fbc");
+  }
+
+  function loadGoogleAnalytics() {
+    if (!GA4_ID || ga4Loaded) return;
+
+    ga4Loaded = true;
+    window["ga-disable-" + GA4_ID] = false;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () {
+      window.dataLayer.push(arguments);
+    };
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+    document.head.appendChild(script);
+
+    window.gtag("js", new Date());
+    window.gtag("config", GA4_ID, { anonymize_ip: true });
+  }
+
+  function unloadGoogleAnalytics() {
+    if (GA4_ID) {
+      window["ga-disable-" + GA4_ID] = true;
+    }
+
+    deleteCookiesWhere(name => name === "_ga" || name.startsWith("_ga_") || name === "_gid");
+  }
+
+  // =====================================
+  // APLICAR PREFERENCIAS
+  // =====================================
+
+  function applyConsent(consent, previous = null) {
+    // Marketing (Meta Pixel)
+    if (consent.marketing) {
+      loadMetaPixel();
+    } else if (previous?.marketing || metaPixelLoaded) {
+      unloadMetaPixel();
+    }
+
+    // Análisis (Google Analytics)
+    if (consent.analytics) {
+      loadGoogleAnalytics();
+    } else if (previous?.analytics || ga4Loaded) {
+      unloadGoogleAnalytics();
+    }
+
+    // Permite que otros módulos reaccionen al cambio
+    window.dispatchEvent(
+      new CustomEvent("unsapito:consent-changed", {
+        detail: consent
+      })
+    );
+  }
+
+  // =====================================
+  // ABRIR MODAL
+  // =====================================
+
+  function openModal(showPreferences = false) {
+    previousFocus = document.activeElement;
+
+    mainView.hidden = showPreferences;
+    preferencesView.hidden = !showPreferences;
+
+    const consent = getConsent();
+
+    analyticsInput.checked = consent?.analytics ?? false;
+    marketingInput.checked = consent?.marketing ?? false;
+
+    modal.classList.add("is-visible");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("cookie-modal-open");
+
+    requestAnimationFrame(() => {
+      dialog.focus();
+    });
+  }
+
+  // =====================================
+  // CERRAR MODAL
+  // =====================================
+
+  function hideModal() {
+    modal.classList.remove("is-visible");
+    modal.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("cookie-modal-open");
+  }
+
+  function closeModal() {
+    hideModal();
+
+    if (previousFocus && typeof previousFocus.focus === "function") {
+      previousFocus.focus();
+    }
+  }
+
+  // =====================================
+  // BOTONES
+  // =====================================
+
+  acceptButton.addEventListener("click", () => {
+    saveConsent(true, true);
+  });
+
+  rejectButton.addEventListener("click", () => {
+    saveConsent(false, false);
+  });
+
+  configureButton.addEventListener("click", () => {
+    mainView.hidden = true;
+    preferencesView.hidden = false;
+    dialog.focus();
+  });
+
+  backButton.addEventListener("click", () => {
+    mainView.hidden = false;
+    preferencesView.hidden = true;
+    dialog.focus();
+  });
+
+  saveButton.addEventListener("click", () => {
+    saveConsent(
+      analyticsInput.checked,
+      marketingInput.checked
+    );
+  });
+
+  // =====================================
+  // REABRIR DESDE EL FOOTER
+  // =====================================
+
+  document.querySelectorAll("[data-cookie-settings]").forEach(button => {
+    button.addEventListener("click", () => {
+      openModal(true);
+    });
+  });
+
+  // =====================================
+  // ENLACE A POLÍTICA DE COOKIES
+  // =====================================
+
+  /*
+    La política de cookies está en la Política de privacidad (sección 7).
+    Se oculta el aviso un momento, se abre la política y, al cerrarla,
+    el aviso vuelve a aparecer para que el visitante elija.
+  */
+
+  if (policyLink) {
+    policyLink.addEventListener("click", event => {
+      event.preventDefault();
+
+      const trigger = document.querySelector('[data-footer-open="privacy"]');
+
+      if (!trigger) return;
+
+      reopenAfterPolicy = true;
+      hideModal();
+      trigger.click();
+    });
+  }
+
+  if (policyModal) {
+    new MutationObserver(() => {
+      if (reopenAfterPolicy && !policyModal.classList.contains("is-open")) {
+        reopenAfterPolicy = false;
+        openModal(false);
+      }
+    }).observe(policyModal, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // =====================================
+  // TECLADO: ESCAPE Y TRAMPA DE FOCO
+  // =====================================
+
+  modal.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      /*
+        No permitimos cerrar el aviso sin elegir.
+        El visitante debe aceptar, rechazar o configurar.
+      */
+      event.preventDefault();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusables = Array.from(
+      dialog.querySelectorAll("button, a[href], input, [tabindex]:not([tabindex='-1'])")
+    ).filter(el => el.offsetParent !== null && !el.disabled);
+
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  // =====================================
+  // API PÚBLICA (opcional)
+  // =====================================
+
+  window.unsapitoCookies = {
+    getConsent,
+    openSettings: () => openModal(true)
+  };
+
+  // =====================================
+  // INICIALIZACIÓN: se ejecuta al abrir la página
+  // =====================================
+
+  const savedConsent = getConsent();
+
+  if (savedConsent) {
+    applyConsent(savedConsent, savedConsent);
+  } else {
+    openModal(false);
+  }
+
+})();
