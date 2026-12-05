@@ -929,3 +929,175 @@ async function cargarCSV(url) {
         window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
       });
     }
+
+
+  (() => {
+  const year = document.getElementById("footerYear");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const modalByName = {
+    about: document.getElementById("footerModalAbout"),
+    terms: document.getElementById("footerModalTerms"),
+    contact: document.getElementById("footerModalContact")
+  };
+
+  let previouslyFocused = null;
+  let previousBodyOverflow = "";
+
+  function openModal(modal) {
+    if (!modal) return;
+
+    previouslyFocused = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    modal.querySelector("[data-footer-close]")?.focus();
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = previousBodyOverflow;
+    previouslyFocused?.focus();
+  }
+
+  document.querySelectorAll("[data-footer-open]").forEach((button) => {
+    button.addEventListener("click", () => {
+      openModal(modalByName[button.dataset.footerOpen]);
+    });
+  });
+
+  document.querySelectorAll(".footer-modal").forEach((modal) => {
+    modal.querySelectorAll("[data-footer-close]").forEach((button) => {
+      button.addEventListener("click", () => closeModal(modal));
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal(modal);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    const openModalElement = document.querySelector(".footer-modal.is-open");
+    if (openModalElement) closeModal(openModalElement);
+  });
+})();
+
+
+
+
+(() => {
+  // Año automático
+  const year = document.getElementById("footerYear");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  // Referencias a los modales
+  const modalByName = {
+    about: document.getElementById("footerModalAbout"),
+    terms: document.getElementById("footerModalTerms"),
+    privacy: document.getElementById("footerModalPrivacy"),
+    cookies: document.getElementById("footerModalCookies"),
+    contact: document.getElementById("footerModalContact")
+  };
+
+  let previouslyFocused = null;
+  let previousBodyOverflow = "";
+
+  // Abrir modal
+  function openModal(modal) {
+    if (!modal) return;
+
+    const alreadyOpen = document.querySelector(".footer-modal.is-open");
+
+    if (alreadyOpen && alreadyOpen !== modal) {
+      closeModal(alreadyOpen, false);
+    }
+
+    previouslyFocused = document.activeElement;
+    previousBodyOverflow = document.body.style.overflow;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    modal.querySelector("[data-footer-close]")?.focus();
+  }
+
+  // Cerrar modal
+  function closeModal(modal, restoreFocus = true) {
+    if (!modal) return;
+
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = previousBodyOverflow;
+
+    if (restoreFocus) {
+      previouslyFocused?.focus();
+    }
+  }
+
+  // Botones que abren los modales
+  document.querySelectorAll("[data-footer-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const modal = modalByName[button.dataset.footerOpen];
+      openModal(modal);
+    });
+  });
+
+  // Botones para cerrar y clic fuera del modal
+  document.querySelectorAll(".footer-modal").forEach(modal => {
+
+    modal.querySelectorAll("[data-footer-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        closeModal(modal);
+      });
+    });
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) {
+        closeModal(modal);
+      }
+    });
+
+  });
+
+  // Enlaces sociales pendientes de configurar
+  document.querySelectorAll("[data-demo-social]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+
+      const modal = modalByName.about;
+      const note = modal?.querySelector(".footer-demo-note");
+
+      if (note) {
+        note.textContent =
+          "Enlace de red social de prueba: agregar aquí la URL oficial de la cuenta antes de publicar.";
+      }
+
+      openModal(modal);
+    });
+  });
+
+  // Cerrar con Escape
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    const openModalElement = document.querySelector(".footer-modal.is-open");
+
+    if (openModalElement) {
+      closeModal(openModalElement);
+    }
+  });
+
+})();
