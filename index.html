@@ -124,7 +124,7 @@
         <button class="modal-close" data-close>&times;</button>
       </div>
       <p style="margin-bottom:10px; font-size:0.92rem;">
-        <strong>1. Precio único:</strong> Todos los productos del catálogo cuestan lo mismo por unidad.<br><br>
+        <strong>1. Precios y moneda:</strong> Los precios publicados se expresan en pesos uruguayos (UYU) e incluyen el IVA. Los precios y promociones aplicables serán los informados al momento de confirmar el pedido.<br><br>
         <strong>2. Mayorista automático:</strong> Desde el mínimo de unidades (pueden ser modelos y colores surtidos) se aplica el descuento fijo sobre el total.<br><br>
         <strong>3. Transferencia (-5% EXTRA):</strong> Se aplica sobre el subtotal (incluso sobre el precio mayorista) una vez que confirmamos stock de colores por WhatsApp.<br><br>
         <strong>4. Envíos y retiros:</strong> Retiro en Montevideo o envíos por agencia a todo el país (costo de envío a cargo del comprador al recibir).
@@ -179,13 +179,16 @@
 
         <label for="withdrawalPhone">Teléfono de contacto</label>
         <input id="withdrawalPhone" name="phone" type="tel" required />
-
+        <label for="withdrawalEmail">Correo electrónico (opcional, para contactarte)</label>
+        <input id="withdrawalEmail" name="email" type="email" autocomplete="email" />
         <label for="withdrawalProducts">Productos de la compra</label>
         <textarea id="withdrawalProducts" name="products" rows="3" required></textarea>
 
         <label for="withdrawalMessage">Comentarios adicionales (opcional)</label>
         <textarea id="withdrawalMessage" name="message" rows="3"></textarea>
+        <input type="checkbox" name="botcheck" class="withdrawal-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
+        <p id="withdrawalStatus" class="withdrawal-status" role="status" aria-live="polite" hidden></p>
         <button type="submit" class="btn-primary-wa full-width">
           Enviar solicitud de arrepentimiento
         </button>

@@ -756,7 +756,7 @@ async function cargarCSV(url) {
           const detalleColor = l.color ? ` - Color: ${l.color}` : "";
 
           return [
-            `• ${l.qty}x ${l.nombre}| SKU: ${l.id}${detalleColor} (${l.spec})`,
+            `• ${l.qty}x ${l.nombre} | SKU: ${l.id}${detalleColor} (${l.spec})`,
             `  Precio unitario: ${fmt(precios.precioFinal)}`,
             `  Subtotal: ${fmt(l.lineTotal)}`
           ].join("\n");
@@ -900,35 +900,137 @@ async function cargarCSV(url) {
       }
 
       iniciarCatalogo();
+      /* ================= BOTÓN DE ARREPENTIMIENTO → CORREO ================= */
+      const ARREPENTIMIENTO = {
+        EMAIL: "info@unsapito.com",   // correo que recibe las solicitudes
+        WEB3FORMS_KEY: ""             // access key de web3forms.com (vacía = se abre el correo del cliente)
+      };
 
       const formWithdrawal = $("#formWithdrawal");
-    if (formWithdrawal) {
-      formWithdrawal.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const data = new FormData(formWithdrawal);
-        const nombre = (data.get("name") || "").trim();
-        const factura = (data.get("invoice") || "").trim() || "No especificado";
-        const fechaCompra = (data.get("purchaseDate") || "").trim();
-        const fechaEntrega = (data.get("deliveryDate") || "").trim() || "No especificada";
-        const telefono = (data.get("phone") || "").trim();
-        const productos = (data.get("products") || "").trim();
-        const comentarios = (data.get("message") || "").trim() || "Sin comentarios adicionales";
 
-        const texto = [
-          "Solicitud de Derecho de Arrepentimiento (Ley N.º 17.250 / Ley N.º 20.531):",
-          "",
-          `• Nombre completo: ${nombre}`,
-          `• Factura / comprobante: ${factura}`,
-          `• Fecha de compra: ${fechaCompra}`,
-          `• Fecha de entrega: ${fechaEntrega}`,
-          `• Teléfono de contacto: ${telefono}`,
-          `• Productos: ${productos}`,
-          `• Comentarios: ${comentarios}`
-        ].join("\n");
+      if (formWithdrawal) {
+        const statusBox = $("#withdrawalStatus");
+        const submitBtn = formWithdrawal.querySelector('button[type="submit"]');
+        const submitLabel = submitBtn.textContent;
 
-        window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
-      });
-    }
+        function showWithdrawalStatus(text, type) {
+          statusBox.textContent = text;
+          statusBox.className = "withdrawal-status withdrawal-status--" + type;
+          statusBox.hidden = false;
+          statusBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+
+        function newWithdrawalCode(date) {
+          const pad = n => String(n).padStart(2, "0");
+          const stamp = date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate());
+          const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+          return `ARR-${stamp}-${rand}`;
+        }
+
+        function openMailClient(subject, body) {
+          const link = document.createElement("a");
+          link.href =
+            `mailto:${ARREPENTIMIENTO.EMAIL}` +
+            `?subject=${encodeURIComponent(subject)}` +
+            `&body=${encodeURIComponent(body)}`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }
+
+        async function sendWithdrawalByForm(subject, body, nombre, email) {
+          const payload = {
+            access_key: ARREPENTIMIENTO.WEB3FORMS_KEY,
+            subject: subject,
+            from_name: "Web Un Sapito",
+            name: nombre,
+            message: body
+          };
+
+          if (email) payload.email = email; // queda como "responder a"
+
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          const json = await res.json().catch(() => ({}));
+
+          if (!res.ok || !json.success) {
+            throw new Error(json.message || "HTTP " + res.status);
+          }
+        }
+
+        formWithdrawal.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const data = new FormData(formWithdrawal);
+
+          // Trampa anti-spam: los humanos no ven este campo
+          if (data.get("botcheck")) return;
+
+          const field = (name, fallback = "") => (data.get(name) || "").toString().trim() || fallback;
+
+          const ahora = new Date();
+          const codigo = newWithdrawalCode(ahora);
+          const nombre = field("name");
+          const email = field("email");
+
+          const subject = `Solicitud de arrepentimiento ${codigo} - ${nombre}`;
+
+          const body = [
+            "SOLICITUD DE ARREPENTIMIENTO (art. 16, Ley N.º 17.250, texto dado por la Ley N.º 20.531)",
+            `Código de constancia: ${codigo}`,
+            `Fecha y hora de la solicitud: ${ahora.toLocaleString("es-UY", { timeZone: "America/Montevideo" })}`,
+            "",
+            `Nombre completo: ${nombre}`,
+            `Teléfono de contacto: ${field("phone")}`,
+            `Correo electrónico: ${field("email", "No indicado")}`,
+            `Factura / comprobante: ${field("invoice", "No especificado")}`,
+            `Fecha de compra: ${field("purchaseDate")}`,
+            `Fecha de entrega: ${field("deliveryDate", "No especificada")}`,
+            `Productos: ${field("products")}`,
+            `Comentarios: ${field("message", "Sin comentarios adicionales")}`
+          ].join("\n");
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Enviando...";
+
+          try {
+            if (!ARREPENTIMIENTO.WEB3FORMS_KEY) {
+              throw new Error("Servicio de envío no configurado");
+            }
+
+            await sendWithdrawalByForm(subject, body, nombre, email);
+
+            showWithdrawalStatus(
+              `Recibimos tu solicitud.\nTu código de constancia es ${codigo}. ` +
+              "Guardalo o sacá una captura de pantalla.\n" +
+              "Nos vamos a comunicar con vos por los datos de contacto que indicaste.",
+              "ok"
+            );
+
+            formWithdrawal.reset();
+
+          } catch (error) {
+            console.warn("Envío automático no disponible, se usa el correo del cliente:", error);
+
+            showWithdrawalStatus(
+              "Se abrirá tu aplicación de correo con el mensaje listo. " +
+              `Enviala para dejar constancia (código ${codigo}).\n` +
+              `Si no se abre, escribinos a ${ARREPENTIMIENTO.EMAIL} indicando ese código.`,
+              "warn"
+            );
+
+            openMailClient(subject, body);
+
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitLabel;
+          }
+        });
+      }
 
 
   (() => {

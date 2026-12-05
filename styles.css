@@ -1327,3 +1327,38 @@ body.cookie-modal-open {
 #cookiePreferencesView[hidden] {
   display: none;
 }
+
+/* Botón de arrepentimiento: estado del envío */
+
+.withdrawal-status {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.withdrawal-status[hidden] {
+  display: none;
+}
+
+.withdrawal-status--ok {
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-lime);
+  color: var(--brand-dark);
+}
+
+.withdrawal-status--warn {
+  background: var(--offer-soft);
+  border: 1px solid #FDBA74;
+  color: var(--text);
+}
+
+.withdrawal-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
